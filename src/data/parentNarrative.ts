@@ -382,7 +382,7 @@ export const parentPhases: GamePhase[] = [
           {
             property: "column-gap",
             value: "",
-            expectedValue: "32px",
+            expectedValue: "30px",
           },
         ],
       },

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "../../components/Button";
 import { useGame } from "../../context/GameContext";
 
-import { CssEditor } from "./components/CssEditor/CssEditor";
+import { Console } from "./components/Console/Console";
 import DetectedRules from "./components/DetectedRules/DetectedRules";
 import { MissionInstructions } from "./components/MissionInstructions/MissionInstructions";
 import { PlaygroundHeader } from "./components/PlaygroundHeader/PlaygroundHeader";
@@ -64,7 +64,7 @@ export const GridMissionFeature = () => {
         <aside className={styles.editorContainer}>
           <MissionInstructions description={phaseInstruction} />
 
-          <CssEditor
+          <Console
             currentPhase={currentPhase}
             rules={rules}
             onChange={updateRuleInput}

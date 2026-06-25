@@ -297,14 +297,14 @@ export const childPhases: GamePhase[] = [
     id: "phase-align-self-sensitive-circuits",
     name: "Fase 08 — Reparando Circuitos Sensíveis",
     instruction:
-      "O astronauta precisa soldar manualmente os circuitos do painel central enquanto flutua em gravidade zero. O posicionamento vertical deve ser extremamente preciso. Alinhe individualmente o item ao final da célula verticalmente.",
+      "O astronauta precisa soldar manualmente os circuitos do painel central enquanto flutua em gravidade zero. O posicionamento vertical deve ser extremamente preciso. Alinhe individualmente o item ao início da célula verticalmente.",
     modules: [
       {
         id: "circuit-repair-astronaut",
         label: "Astronauta Técnico",
         type: ModuleTypes.ASTRONAUT_TECHNICIAN,
         initialPosition: {
-          gridRow: "1",
+          gridRow: "3",
           gridColumn: "4",
         },
       },
@@ -313,7 +313,7 @@ export const childPhases: GamePhase[] = [
         label: "Painel Central",
         type: ModuleTypes.CENTRAL_PANEL,
         initialPosition: {
-          gridRow: "5",
+          gridRow: "2",
           gridColumn: "4",
         },
       },
@@ -326,7 +326,7 @@ export const childPhases: GamePhase[] = [
           {
             property: "align-self",
             value: "",
-            expectedValue: "end",
+            expectedValue: "start",
           },
         ],
       },

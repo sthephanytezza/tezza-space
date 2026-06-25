@@ -2,10 +2,10 @@ import { useRef } from "react";
 
 import { CssLine } from "../CssLine/CssLine";
 
-import styles from "./cssEditor.module.css";
+import styles from "./console.module.css";
 import type { GameRule } from "../../../../types";
 
-interface CssEditorProps {
+interface ConsoleProps {
   currentPhase: string;
   rules: GameRule[];
   onChange: (
@@ -16,13 +16,13 @@ interface CssEditorProps {
   ) => void;
 }
 
-export const CssEditor = ({
+export const Console = ({
   currentPhase,
   rules,
   onChange,
-}: CssEditorProps) => {
+}: ConsoleProps) => {
   const lineRefs = useRef<Array<HTMLInputElement | null>>([]);
-  const lineNumbers = Array.from({ length: 10 }, (_, index) => index + 1);
+  const lineNumbers = Array.from({ length: 4 }, (_, index) => index + 1);
 
   const focusNextLine = (lineIndex: number) => {
     const nextLine = lineRefs.current[lineIndex + 1];

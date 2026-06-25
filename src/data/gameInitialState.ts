@@ -7,7 +7,7 @@ export const gamePhases = [...childPhases, ...parentPhases];
 export const initialState: GameState = {
   id: "game-initial",
   currentPhaseIndex: 0,
-  phases: parentPhases,
+  phases: gamePhases,
   completedPhaseIds: [],
 };
 
