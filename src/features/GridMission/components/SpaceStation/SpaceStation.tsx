@@ -138,7 +138,10 @@ export const SpaceStationGrid = ({
     [playerContainerStyles.gridTemplateAreas],
   );
 
-  const scrambledAreas = solutionAreas ? scrambleAreas(solutionAreas) : null;
+  const scrambledAreas = useMemo(
+    () => (solutionAreas ? scrambleAreas(solutionAreas) : null),
+    [solutionAreas],
+  );
   const displayAreas = playerAreas ?? scrambledAreas;
 
   return (
