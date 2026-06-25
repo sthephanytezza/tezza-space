@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap");
+
+:root {
+  /* Primitive tokens: raw foundations, independent from UI context. */
+  --primitive-color-void-950: #110824;
+  --primitive-color-void-900: #180d30;
+  --primitive-color-void-850: #21103d;
+  --primitive-color-void-800: #2a164a;
+  --primitive-color-void-700: #38205f;
+  --primitive-color-pink-300: #fe99d1;
+  --primitive-color-pink-400: #f86d9f;
+  --primitive-color-pink-500: #df4d86;
+  --primitive-color-cyan-500: #096b6f;
+  --primitive-color-cyan-400: #10a5ab;
+  --primitive-color-green-950: #0e2818;
+  --primitive-color-green-400: #75e76a;
+  --primitive-color-green-600: #5ca053;
+  --primitive-color-neon-cell-950: #0c211c;
+  --primitive-color-neon-cell-500: #668a0f;
+  --primitive-color-white: #ffffff;
+  --primitive-color-black: #000000;
+
+  /* Semantic color tokens: intent-driven aliases for application surfaces. */
+  --color-neutral-canvas: var(--primitive-color-void-950);
+  --color-neutral-surface: var(--primitive-color-void-900);
+  --color-neutral-surface-raised: var(--primitive-color-void-850);
+  --color-neutral-surface-strong: var(--primitive-color-void-800);
+  --color-neutral-surface-muted: rgba(255, 255, 255, 0.06);
+  --color-neutral-transparent: transparent;
+
+  --color-text-primary: #fff4fb;
+  --color-text-secondary: #d9bdd6;
+  --color-text-muted: #a889aa;
+  --color-text-code: var(--primitive-color-pink-300);
+  --color-text-code-value: #ffd0e8;
+  --color-text-inverse: var(--primitive-color-white);
+
+  --color-brand-primary: var(--primitive-color-pink-300);
+  --color-brand-action: var(--primitive-color-pink-400);
+  --color-brand-action-hover: var(--primitive-color-pink-500);
+  --color-brand-focus-surface: rgba(248, 109, 159, 0.16);
+  --color-brand-glow-subtle: rgba(248, 109, 159, 0.14);
+
+  --color-border-subtle: rgba(254, 153, 209, 0.12);
+  --color-border-default: rgba(254, 153, 209, 0.22);
+  --color-border-strong: rgba(254, 153, 209, 0.36);
+
+  --color-success-surface: var(--primitive-color-green-950);
+  --color-success-surface-muted: rgba(117, 231, 106, 0.18);
+  --color-success-text: var(--primitive-color-green-400);
+  --color-success-border: var(--primitive-color-green-600);
+  --color-success-neon-surface: rgba(12, 33, 28, 0.7);
+  --color-success-neon-border: var(--primitive-color-neon-cell-500);
+  --color-success-neon-glow-soft: rgba(102, 138, 15, 0.45);
+  --color-success-neon-glow-strong: rgba(102, 138, 15, 0.65);
+
+  --color-warning-text: #f5b66e;
+  --color-grid-structure: var(--primitive-color-cyan-500);
+  --color-grid-structure-glow: rgba(9, 107, 111, 0.72);
+  --color-grid-glow-subtle: rgba(9, 107, 111, 0.18);
+  --color-grid-line: rgba(16, 165, 171, 0.28);
+  --color-grid-neon-surface: rgba(7, 34, 48, 0.72);
+  --color-grid-neon-border: var(--primitive-color-cyan-400);
+  --color-grid-neon-glow-soft: rgba(16, 165, 171, 0.34);
+  --color-grid-neon-glow-strong: rgba(16, 165, 171, 0.58);
+
+  /* Typography tokens: cyberpunk display feel with readable product UI text. */
+  --font-family-display: "Rajdhani", "Orbitron", sans-serif;
+  --font-family-body: "Rajdhani", sans-serif;
+  --font-family-code: "Fira Code", "JetBrains Mono", monospace;
+  --font-size-xs: clamp(0.68rem, 0.63rem + 0.2vw, 0.75rem);
+  --font-size-sm: clamp(0.78rem, 0.72rem + 0.25vw, 0.875rem);
+  --font-size-md: clamp(0.9rem, 0.82rem + 0.35vw, 1rem);
+  --font-size-lg: clamp(1rem, 0.9rem + 0.45vw, 1.125rem);
+  --font-size-xl: clamp(1.18rem, 1rem + 0.8vw, 1.5rem);
+  --font-size-2xl: clamp(1.45rem, 1.1rem + 1.5vw, 2rem);
+  --font-size-3xl: clamp(1.8rem, 1.25rem + 2.25vw, 2.5rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.15;
+  --line-height-base: 1.5;
+  --line-height-code: 1.6rem;
+  --letter-spacing-tight: 0;
+  --letter-spacing-label: 0.08em;
+  --letter-spacing-kicker: 0.16em;
+
+  /* Spacing tokens: 4px scale expressed in rem for predictable rhythm. */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape, border and motion tokens: consistent interface mechanics. */
+  --border-width-none: 0;
+  --border-width-hairline: 1px;
+  --border-width-strong: 2px;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999rem;
+  --motion-duration-fast: 180ms;
+  --motion-duration-base: 250ms;
+  --motion-easing-standard: ease;
+
+  /* Elevation tokens: dark depth with restrained neon focus. */
+  --shadow-surface-sm: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28);
+  --shadow-surface-md: 0 1rem 2.5rem rgba(0, 0, 0, 0.38);
+  --shadow-surface-lg: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.44);
+  --shadow-focus-brand: 0 0 0 0.1875rem rgba(248, 109, 159, 0.28);
+
+  --component-grid-cell-shadow:
+    inset var(--space-1) var(--space-1) 0 rgba(255, 255, 255, 0.06),
+    inset calc(var(--space-1) * -1) calc(var(--space-1) * -1) 0
+      var(--color-grid-structure-glow);
+
+}

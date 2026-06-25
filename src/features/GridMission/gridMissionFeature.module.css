@@ -1,0 +1,162 @@
+.playgroundContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: clamp(var(--space-3), 2.5vw, var(--space-4));
+  gap: clamp(var(--space-3), 2vw, var(--space-4));
+  overflow-x: hidden;
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      var(--color-brand-focus-surface),
+      var(--color-neutral-transparent) 55%
+    ),
+    radial-gradient(
+      circle at 80% 10%,
+      var(--color-grid-glow-subtle),
+      var(--color-neutral-transparent) 45%
+    ),
+    linear-gradient(
+      160deg,
+      var(--color-neutral-canvas) 0%,
+      var(--color-neutral-surface) 48%,
+      var(--color-neutral-surface-strong) 100%
+    );
+}
+
+.playgroundBody {
+  display: grid;
+  grid-template-columns: minmax(0, min(35rem, 38vw)) minmax(0, 1fr);
+  gap: clamp(var(--space-3), 2vw, var(--space-4));
+  flex: 1;
+  min-width: 0;
+  align-items: start;
+}
+
+.editorContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-3), 1.5vw, var(--space-4));
+  width: 100%;
+  min-width: 0;
+}
+
+.preview {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(var(--space-2), 2vw, var(--space-4));
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  border-radius: var(--radius-xl);
+  background: var(--color-neutral-canvas);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  box-shadow: var(--shadow-surface-lg);
+}
+
+.panel {
+  padding: clamp(var(--space-3), 1.5vw, var(--space-4));
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-surface);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  box-shadow: var(--shadow-surface-md);
+}
+
+.panel p {
+  overflow-wrap: anywhere;
+}
+
+.panelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.panelBadge {
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  background: var(--color-brand-focus-surface);
+  color: var(--color-text-code);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+}
+
+.hintsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hintItem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-surface);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  font-size: var(--font-size-md);
+}
+
+.ruleClass {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-code);
+}
+
+.ruleValue {
+  color: var(--color-text-secondary);
+}
+
+.panelWarning {
+  margin-top: var(--space-5);
+  color: var(--color-warning-text);
+}
+
+.nextButton {
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 70rem) {
+  .playgroundBody {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    order: 1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .playgroundContainer {
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+
+  .panel,
+  .preview {
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 26.25rem) {
+  .playgroundContainer {
+    padding: var(--space-4);
+  }
+
+  .panel,
+  .preview {
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+  }
+}

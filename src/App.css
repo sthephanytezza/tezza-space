@@ -1,0 +1,19 @@
+#root {
+  min-height: 100vh;
+}
+
+.card {
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(
+      circle at top,
+      var(--color-brand-glow-subtle),
+      var(--color-neutral-transparent) 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      var(--color-grid-glow-subtle),
+      var(--color-neutral-transparent) 40%
+    ),
+    var(--color-neutral-canvas);
+}

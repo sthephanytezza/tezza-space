@@ -1,0 +1,34 @@
+.button {
+  color: var(--color-text-inverse);
+  cursor: pointer;
+  transition:
+    transform var(--motion-duration-base) var(--motion-easing-standard),
+    opacity var(--motion-duration-base) var(--motion-easing-standard),
+    background var(--motion-duration-base) var(--motion-easing-standard);
+  border: var(--border-width-none);
+}
+
+.primary {
+  background: var(--color-brand-action);
+}
+
+.button:not(:disabled).primary:hover {
+  background: var(--color-brand-action-hover);
+}
+
+.secondary {
+  min-width: 100px;
+  padding: var(--space-1) var(--space-1);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  background: var(--color-brand-action);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:not(:disabled):hover {
+  transform: translateY(calc(var(--space-1) * -1));
+}

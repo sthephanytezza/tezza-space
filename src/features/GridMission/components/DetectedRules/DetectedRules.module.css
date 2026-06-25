@@ -1,0 +1,104 @@
+.container {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: transparent;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hintButton {
+  align-self: flex-start;
+}
+
+.title {
+  font-family: var(--font-family-display);
+  color: var(--color-text-primary);
+}
+
+.completeState .title {
+  color: var(--color-success-text);
+}
+
+.list {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ruleLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: calc(var(--space-2) + var(--border-width-strong)) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-surface-muted);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+}
+
+.className {
+  color: var(--color-text-code);
+  font-family: var(--font-family-code);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.statusText {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.completeStatus {
+  background: var(--color-success-surface);
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+.empty {
+  font-style: italic;
+  opacity: 0.6;
+  color: var(--color-text-muted);
+}
+
+.complete {
+  color: var(--color-success-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.partial {
+  color: var(--color-text-primary);
+}
+
+.footer {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.completeState .footer {
+  color: var(--color-success-border);
+}
+
+.emptyState {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  opacity: 0.8;
+}

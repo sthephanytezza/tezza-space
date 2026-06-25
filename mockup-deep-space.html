@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Play - Mockup Deep Space</title>
+    <link rel="stylesheet" href="./mockup-deep-space.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero-card">
+        <div class="hero-brand">
+          <div class="brand-orbit">✦</div>
+          <div>
+            <p class="eyebrow">Estação CSS Grid</p>
+            <h1>Colunas Básicas (4 Iguais)</h1>
+            <p class="subtitle">Fase 1 de 1</p>
+          </div>
+        </div>
+        <button class="ghost-button">Notas do Cadete</button>
+      </header>
+
+      <section class="layout-grid">
+        <aside class="sidebar">
+          <article class="panel">
+            <div class="panel-head">
+              <span class="icon cyan">⌘</span>
+              <h2>Instruções da missão</h2>
+            </div>
+            <p>
+              O astronauta precisa acessar o painel de controle da estação. Para
+              isso, posicione o módulo de comando de acordo com o padrão
+              correspondente a quatro linhas verticais a partir da esquerda, e no
+              espaço linha horizontal.
+            </p>
+          </article>
+
+          <article class="panel console-panel">
+            <div class="panel-head">
+              <span class="icon cyan">{ }</span>
+              <h2>Console de comandos</h2>
+              <button class="mini-button">Limpar</button>
+            </div>
+
+            <div class="editor-shell">
+              <div class="lines">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+              </div>
+
+              <div class="code">
+                <div class="code-line"><span class="selector">grid-template-columns</span><span class="value">repeat(4, 1fr)</span><span class="semicolon">;</span></div>
+                <div class="code-line"><span class="selector">grid-template-rows</span><span class="value">repeat(4, 1fr)</span><span class="semicolon">;</span></div>
+                <div class="code-line brace">}</div>
+                <div class="code-line indent"><span class="selector astronaut">astronaut-2</span> {</div>
+                <div class="code-line indent-2"><span class="property">grid-column</span>: <span class="value">2 / 3</span><span class="semicolon">;</span></div>
+                <div class="code-line indent-2"><span class="property">grid-row</span>: <span class="value">5 / 6</span><span class="semicolon">;</span></div>
+                <div class="code-line indent">}</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel rules-panel">
+            <div class="panel-head">
+              <span class="icon green">◉</span>
+              <h2>Regras detectadas</h2>
+            </div>
+            <ul class="rules-list">
+              <li><span>4 colunas iguais + 1 espaço</span><strong class="ok">OK</strong></li>
+              <li><span>4 linhas iguais + 1 espaço</span><strong class="ok">OK</strong></li>
+            </ul>
+          </article>
+
+          <button class="primary-cta">Próxima fase</button>
+        </aside>
+
+        <section class="board-card">
+          <div class="board-head">
+            <div class="panel-head">
+              <span class="icon cyan">▦</span>
+              <h2>Painel da estação</h2>
+            </div>
+            <span class="grid-badge">Grid 5 x 5</span>
+          </div>
+
+          <div class="space-grid">
+            <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+            <div class="grid-cell"></div><div class="grid-cell active">
+              <div class="module module-cargo"></div>
+            </div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+            <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+            <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+            <div class="grid-cell active-alt">
+              <div class="module module-astronaut"></div>
+            </div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer-bar">Cadete: Explorador-07</footer>
+    </main>
+  </body>
+</html>
