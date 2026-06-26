@@ -6,6 +6,7 @@ import type { GameRule } from "../../../../types";
 
 interface DetectedRulesProps {
   rules: GameRule[];
+  isComplete: boolean;
   showHint: boolean;
   showSolution: boolean;
   onToggleHint: () => void;
@@ -14,6 +15,7 @@ interface DetectedRulesProps {
 
 const DetectedRules: React.FC<DetectedRulesProps> = ({
   rules,
+  isComplete,
   showHint,
   showSolution,
   onToggleHint,
@@ -22,13 +24,7 @@ const DetectedRules: React.FC<DetectedRulesProps> = ({
   const classNames = Array.from(new Set(rules.map((r) => r.className))).filter(
     Boolean,
   );
-  const allRulesFilled =
-    classNames.length > 0 &&
-    rules.every((r) =>
-      r.inputs.every(
-        (input) => input.value.trim() === input.expectedValue.trim(),
-      ),
-    );
+  const allRulesFilled = classNames.length > 0 && isComplete;
 
   return (
     <Card>
@@ -69,16 +65,12 @@ const DetectedRules: React.FC<DetectedRulesProps> = ({
             const allEmpty = rulesFor.every((r) =>
               r.inputs.every((input) => !input.value.trim()),
             );
-            const allFilled = rulesFor.every((r) =>
-              r.inputs.every(
-                (input) => input.value.trim() === input.expectedValue.trim(),
-              ),
-            );
+            const isFilled = !allEmpty && isComplete;
 
             let statusNode: React.ReactNode;
             if (allEmpty) {
               statusNode = <em className={styles.empty}>vazio</em>;
-            } else if (allFilled) {
+            } else if (isFilled) {
               statusNode = <span className={styles.complete}>completo</span>;
             } else {
               statusNode = <span className={styles.partial}>parcial</span>;
@@ -89,7 +81,7 @@ const DetectedRules: React.FC<DetectedRulesProps> = ({
                 <span className={styles.className}>.{name}</span>
                 <span
                   className={`${styles.statusText} ${
-                    allFilled ? styles.completeStatus : ""
+                    isFilled ? styles.completeStatus : ""
                   }`.trim()}
                 >
                   {statusNode}

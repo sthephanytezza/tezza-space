@@ -75,6 +75,7 @@ export const GridMissionFeature = () => {
 
           <DetectedRules
             rules={rules}
+            isComplete={isComplete}
             showHint={showHint}
             showSolution={showSolution}
             onToggleHint={() => setShowHint((prev) => !prev)}

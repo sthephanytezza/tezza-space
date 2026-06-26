@@ -146,7 +146,7 @@ export const useGridMission = ({ state, dispatch }: UseGridMissionProps) => {
     rules,
     modules,
     isComplete,
-    canAdvance: true,
+    canAdvance: isComplete,
     updateRuleInput,
     setPhaseCompleted,
     goToNextPhase,

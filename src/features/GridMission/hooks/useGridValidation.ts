@@ -63,15 +63,28 @@ export const useGridValidation = ({
 
   useEffect(() => {
     const frameId = requestAnimationFrame(() => {
-     const completed =
-        checkAllModulesMatched(
-          modulesToValidate,
-          modules,
-          rules,
-          playerRefs,
-          solutionRefs,
-          iconClassName,
-        ) && gridTemplateAreasSatisfied(rules);
+      const hasModulesToValidate = modulesToValidate.length > 0;
+      const hasAreasRule = rules.some((rule) =>
+        rule.inputs.some(
+          (input) => input.property.trim() === "grid-template-areas",
+        ),
+      );
+
+     const modulesMatched = hasModulesToValidate
+        ? checkAllModulesMatched(
+            modulesToValidate,
+            modules,
+            rules,
+            playerRefs,
+            solutionRefs,
+            iconClassName,
+          )
+        : true;
+
+      const completed =
+        (hasModulesToValidate || hasAreasRule) &&
+        modulesMatched &&
+        gridTemplateAreasSatisfied(rules);
 
       if (lastCompletedRef.current !== completed) {
         lastCompletedRef.current = completed;

@@ -1,5 +1,9 @@
 import type { GameRule, Module, ParsedCSS } from "../../../../../types";
-import { isNamedGridAreaValue, isSelfAlignmentProperty } from "./cssProperties";
+import {
+  isContainerProperty,
+  isNamedGridAreaValue,
+  isSelfAlignmentProperty,
+} from "./cssProperties";
 
 /**
  * Helpers de domínio que relacionam regras do jogo (GameRule) e módulos (Module).
@@ -35,12 +39,27 @@ export const ruleMatchesModule = (ruleClassName: string, module: Module): boolea
   ruleClassName === module.id;
 
 /** Retorna os ids dos módulos que possuem alguma regra editável correspondente. */
-export const getModulesToValidate = (rules: GameRule[], modules: Module[]): string[] =>
-  modules
+export const getModulesToValidate = (rules: GameRule[], modules: Module[]): string[] => {
+  // Propriedade de container (gap, column-gap, grid-template-*, justify-items…)
+  // reposiciona TODOS os módulos — então todos entram na validação por
+  // sobreposição. Validar só o módulo âncora falha quando ele não é afetado pela
+  // propriedade (ex.: column-gap não desloca a coluna 1).
+  const hasContainerRule = rules.some(
+    (rule) =>
+      rule.editable &&
+      rule.inputs.some((input) => isContainerProperty(input.property))
+  );
+
+  if (hasContainerRule) {
+    return modules.map((module) => module.id);
+  }
+
+  return modules
     .filter((module) =>
       rules.some((rule) => rule.editable && ruleMatchesModule(rule.className, module))
     )
     .map((module) => module.id);
+};
 
 /** Indica se o módulo possui alguma regra editável correspondente. */
 export const isEditableModule = (rules: GameRule[], module: Module): boolean =>
