@@ -65,6 +65,21 @@
   font-weight: var(--font-weight-semibold);
 }
 
+@media (min-width: 70rem) {
+  .editor {
+    height: clamp(10rem, 24vh, 14rem);
+    font-size: var(--font-size-sm);
+  }
+
+  .lineNumbers {
+    padding-block: var(--space-3);
+  }
+
+  .codeArea {
+    padding: var(--space-3);
+  }
+}
+
 @media (max-width: 30rem) {
   .editor {
     font-size: var(--font-size-xs);

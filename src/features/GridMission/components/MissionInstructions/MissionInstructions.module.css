@@ -27,6 +27,21 @@
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 70rem) {
+  .container {
+    padding: var(--space-4);
+  }
+
+  .title {
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-md);
+  }
+
+  .description {
+    font-size: var(--font-size-md);
+  }
+}
+
 @media (max-width: 35rem) {
   .container {
     max-width: 100%;

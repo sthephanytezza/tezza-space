@@ -13,15 +13,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .hintButton {
   align-self: flex-start;
+  flex-shrink: 0;
 }
 
 .title {
   font-family: var(--font-family-display);
   color: var(--color-text-primary);
+  margin: var(--space-0);
 }
 
 .completeState .title {
@@ -101,4 +104,35 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   opacity: 0.8;
+}
+
+@media (min-width: 70rem) {
+  .container {
+    gap: var(--space-2);
+  }
+
+  .container .title {
+    font-size: var(--font-size-md);
+  }
+
+  .list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ruleLine {
+    flex: 1;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .statusText {
+    padding: var(--space-0) var(--space-2);
+  }
+
+  .footer {
+    font-size: var(--font-size-sm);
+  }
 }

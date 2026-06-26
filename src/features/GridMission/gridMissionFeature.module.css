@@ -127,13 +127,48 @@
   font-weight: var(--font-weight-semibold);
 }
 
+@media (min-width: 70rem) {
+  .playgroundBody {
+    align-items: stretch;
+  }
+
+  .editorContainer {
+    gap: var(--space-3);
+    height: 100%;
+  }
+
+  .nextButton {
+    padding: var(--space-3) var(--space-6);
+  }
+}
+
 @media (max-width: 70rem) {
   .playgroundBody {
     grid-template-columns: 1fr;
   }
 
-  .preview {
+  .editorContainer {
+    display: contents;
+  }
+
+ .editorContainer > *:nth-child(1) {
     order: 1;
+  }
+
+  .preview {
+    order: 2;
+  }
+
+  .editorContainer > *:nth-child(2) {
+    order: 3;
+  }
+
+  .editorContainer > *:nth-child(3) {
+    order: 4;
+  }
+
+  .editorContainer > *:nth-child(4) {
+    order: 5;
   }
 }
 

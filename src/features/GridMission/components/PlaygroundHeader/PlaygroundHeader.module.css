@@ -43,6 +43,30 @@
   min-width: 0;
 }
 
+@media (min-width: 70rem) {
+  .playgroundHeader {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-6);
+  }
+
+  .playgroundKicker {
+    margin-bottom: var(--space-1);
+  }
+
+  .playgroundTitle {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-0);
+  }
+
+  .playgroundSubtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .playgroundStatus {
+    gap: var(--space-3);
+  }
+}
+
 @media (max-width: 60rem) {
   .playgroundHeader {
     flex-direction: column;

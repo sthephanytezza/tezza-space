@@ -14,7 +14,6 @@ export { default as CommandModule } from "./command_module.svg?react";
 export { default as BotZWorkshop } from "./bot_z_workshop.svg?react";
 export { default as CentralPanel } from "./central_panel.svg?react";
 export { default as SolarPanel } from "./solar_panel.svg?react";
-export { default as ReactLogo } from "./react.svg?react";
 export { default as NuclearReactor } from "./nuclear_reactor.svg?react";
 export { default as DamagedBot } from "./damaged_bot.svg?react";
 export { default as ControlSector } from "./control_sector.svg?react";
