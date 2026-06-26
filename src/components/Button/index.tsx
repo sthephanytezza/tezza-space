@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import styles from "./button.module.css";
 
 interface ButtonProps {
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "ghost";
   children: ReactNode;
   onClick?: () => void;
   disabled?: boolean;

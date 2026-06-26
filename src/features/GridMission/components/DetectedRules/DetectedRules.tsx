@@ -7,13 +7,17 @@ import type { GameRule } from "../../../../types";
 interface DetectedRulesProps {
   rules: GameRule[];
   showHint: boolean;
+  showSolution: boolean;
   onToggleHint: () => void;
+  onToggleSolution: () => void;
 }
 
 const DetectedRules: React.FC<DetectedRulesProps> = ({
   rules,
   showHint,
+  showSolution,
   onToggleHint,
+  onToggleSolution,
 }) => {
   const classNames = Array.from(new Set(rules.map((r) => r.className))).filter(
     Boolean,
@@ -37,13 +41,22 @@ const DetectedRules: React.FC<DetectedRulesProps> = ({
       >
         <div className={styles.header}>
           <h3 className={styles.title}>Regras detectadas</h3>
-          <Button
-            variant="secondary"
-            className={styles.hintButton}
-            onClick={onToggleHint}
-          >
-            {showHint ? "Ocultar dica" : "Dica"}
-          </Button>
+          <div className={styles.actions}>
+            <Button
+              variant="secondary"
+              className={styles.hintButton}
+              onClick={onToggleHint}
+            >
+              {showHint ? "Ocultar dica" : "Dica"}
+            </Button>
+            <Button
+              variant="ghost"
+              className={styles.hintButton}
+              onClick={onToggleSolution}
+            >
+              {showSolution ? "Ocultar solução" : "Solução"}
+            </Button>
+          </div>
         </div>
 
         <ul className={styles.list}>

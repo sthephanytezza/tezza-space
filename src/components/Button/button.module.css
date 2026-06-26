@@ -24,6 +24,20 @@
   background: var(--color-brand-action);
 }
 
+.ghost {
+  min-width: 100px;
+  padding: var(--space-1) var(--space-1);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  background: transparent;
+  color: var(--color-brand-primary);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+}
+
+.button:not(:disabled).ghost:hover {
+  background: var(--color-brand-focus-surface);
+}
+
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

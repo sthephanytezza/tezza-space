@@ -32,11 +32,13 @@ export const GridMissionFeature = () => {
   } = useGridMission({ state, dispatch });
 
   const [showHint, setShowHint] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
   const [hintPhase, setHintPhase] = useState(currentPhase);
 
   if (hintPhase !== currentPhase) {
     setHintPhase(currentPhase);
     setShowHint(false);
+    setShowSolution(false);
   }
 
   const gridConfig = isContainerAlignment
@@ -67,13 +69,16 @@ export const GridMissionFeature = () => {
           <Console
             currentPhase={currentPhase}
             rules={rules}
+            showHint={showSolution}
             onChange={updateRuleInput}
           />
 
           <DetectedRules
             rules={rules}
             showHint={showHint}
+            showSolution={showSolution}
             onToggleHint={() => setShowHint((prev) => !prev)}
+            onToggleSolution={() => setShowSolution((prev) => !prev)}
           />
           <Button
             className={styles.nextButton}

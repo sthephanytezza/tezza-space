@@ -36,6 +36,17 @@
   opacity: 0.55;
 }
 
+.hint {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-style: italic;
+  color: var(--color-success-text);
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .valueInput:focus {
   outline: none;
   background: var(--color-brand-focus-surface);

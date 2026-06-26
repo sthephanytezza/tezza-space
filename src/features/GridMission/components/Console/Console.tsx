@@ -8,6 +8,7 @@ import type { GameRule } from "../../../../types";
 interface ConsoleProps {
   currentPhase: string;
   rules: GameRule[];
+  showHint?: boolean;
   onChange: (
     className: string,
     inputIndex: number,
@@ -19,6 +20,7 @@ interface ConsoleProps {
 export const Console = ({
   currentPhase,
   rules,
+  showHint = false,
   onChange,
 }: ConsoleProps) => {
   const lineRefs = useRef<Array<HTMLInputElement | null>>([]);
@@ -69,6 +71,7 @@ export const Console = ({
                     inputIndex={inputIndex}
                     lineIndex={lineIndex}
                     editable={rule.editable}
+                    showHint={showHint}
                     registerRef={(node) => {
                       lineRefs.current[lineIndex] = node;
                     }}
