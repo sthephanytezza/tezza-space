@@ -1,73 +1,150 @@
-# React + TypeScript + Vite
+# Tezza Space
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tezza Space é um jogo educativo feito com React, TypeScript e Vite para praticar CSS Grid em uma missão espacial. A proposta é resolver fases escrevendo regras CSS no console da interface para reposicionar astronautas, robôs, módulos de energia, hangares e outros elementos da estação Tezza-1.
 
-Currently, two official plugins are available:
+O projeto combina narrativa, feedback visual e validação automática para transformar propriedades de CSS Grid em desafios progressivos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Demo
 
-## React Compiler
+A aplicação está disponível no GitHub Pages:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+https://sthephanytezza.github.io/tezza-space/
 
-## Expanding the ESLint configuration
+## O Que Você Pratica
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+As fases cobrem conceitos fundamentais e intermediários de CSS Grid, incluindo:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Posicionamento com `grid-row`, `grid-column`, `grid-area` e seus shorthands.
+- Expansão de elementos com `span`.
+- Definição de estrutura com `grid-template-columns`, `grid-template-rows` e `grid-template-areas`.
+- Espaçamento com `gap`, `row-gap` e `column-gap`.
+- Alinhamento com `justify-self`, `align-self`, `justify-items`, `align-items` e `justify-content`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Como Funciona
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Cada fase apresenta uma situação da estação Tezza Space e uma regra CSS incompleta. O jogador preenche os valores esperados no console, observa o tabuleiro orbital e avança quando a solução aplicada corresponde ao estado esperado.
+
+A interface exibe:
+
+- Instruções narrativas da fase atual.
+- Console de comandos com campos editáveis.
+- Lista de regras detectadas e status de conclusão.
+- Botões de dica e solução.
+- Tabuleiro visual com a posição atual e a posição esperada dos módulos.
+
+## Stack
+
+- React 19
+- TypeScript
+- Vite
+- CSS Modules
+- Jest
+- Testing Library
+- ESLint
+- GitHub Pages
+
+## Requisitos
+
+- Node.js instalado
+- npm instalado
+
+## Rodando Localmente
+
+Instale as dependências:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Inicie o servidor de desenvolvimento:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Depois acesse a URL exibida pelo Vite no terminal.
+
+## Scripts Disponíveis
+
+```bash
+npm run dev
+```
+
+Executa a aplicação em modo de desenvolvimento.
+
+```bash
+npm run build
+```
+
+Compila TypeScript e gera a versão de produção em `dist`.
+
+```bash
+npm run preview
+```
+
+Serve localmente a build de produção.
+
+```bash
+npm run lint
+```
+
+Executa o ESLint no projeto.
+
+```bash
+npm test
+```
+
+Executa a suíte de testes com Jest.
+
+```bash
+npm run test:watch
+```
+
+Executa os testes em modo observação.
+
+```bash
+npm run test:coverage
+```
+
+Gera relatório de cobertura dos testes.
+
+```bash
+npm run deploy
+```
+
+Publica o conteúdo de `dist` no GitHub Pages usando `gh-pages`.
+
+## Estrutura Do Projeto
+
+```text
+src/
+  assets/                       # Ilustrações e componentes visuais dos módulos
+  components/                   # Componentes compartilhados
+  constants/                    # Constantes globais, como tipos de módulos
+  context/                      # Estado global do jogo e reducer
+  data/                         # Narrativas, fases e estado inicial
+  features/GridMission/         # Fluxo principal do jogo
+  pages/                        # Páginas da aplicação
+  styles/                       # Variáveis e estilos globais
+  test/                         # Setup e mocks de teste
+  utils/                        # Utilitários compartilhados
+```
+
+## Fases
+
+O jogo é dividido em 20 fases progressivas:
+
+- Fases 01 a 10: foco em posicionamento individual de itens no grid.
+- Fases 11 a 20: foco em estrutura, espaçamento, alinhamento do container e áreas nomeadas.
+
+As fases ficam centralizadas em `src/data/childNarrative.ts` e `src/data/parentNarrative.ts`.
+
+## Testes
+
+O projeto possui testes para componentes, contexto, reducer, hooks, utilitários e regras de validação do tabuleiro. A configuração usa `jest-environment-jsdom`, `ts-jest`, mocks para assets e CSS Modules com `identity-obj-proxy`.
+
+Para executar tudo:
+
+```bash
+npm test
 ```
